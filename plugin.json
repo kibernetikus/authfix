@@ -1,0 +1,15 @@
+{
+    "id": "authfix",
+    "name": "Auth Fix",
+    "description": "Configurable minimum password length, dashed offline UUIDs for the launcher and case-insensitive username uniqueness.",
+    "version": "1.0.0",
+    "url": "https://kibernetik-lab.ru/",
+    "authors": [
+        "kibernetik"
+    ],
+    "azuriom_api": "1.2.0",
+    "providers": [
+        "\\Azuriom\\Plugin\\AuthFix\\Providers\\AuthFixServiceProvider",
+        "\\Azuriom\\Plugin\\AuthFix\\Providers\\RouteServiceProvider"
+    ]
+}

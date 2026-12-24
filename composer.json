@@ -1,0 +1,11 @@
+{
+    "name": "swixycraft/authfix",
+    "type": "azuriom-plugin",
+    "description": "Auth Fix plugin for SWIXYCRAFT",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Azuriom\\Plugin\\AuthFix\\": "src/"
+        }
+    }
+}
