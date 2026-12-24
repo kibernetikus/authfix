@@ -4,6 +4,7 @@ namespace Azuriom\Plugin\AuthFix\Http\Controllers\Auth;
 
 use Azuriom\Http\Controllers\Auth\RegisterController as BaseRegisterController;
 use Azuriom\Plugin\AuthFix\Rules\UniqueUsername;
+use Azuriom\Plugin\AuthFix\Support\FeatureSettings;
 
 class RegisterController extends BaseRegisterController
 {
@@ -15,6 +16,10 @@ class RegisterController extends BaseRegisterController
     protected function validator(array $data)
     {
         $validator = parent::validator($data);
+
+        if (! FeatureSettings::caseInsensitiveUsernamesEnabled()) {
+            return $validator;
+        }
 
         $validator->addRules([
             'name' => [new UniqueUsername()],

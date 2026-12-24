@@ -3,6 +3,7 @@
 namespace Azuriom\Plugin\AuthFix\Rules;
 
 use Azuriom\Models\User;
+use Azuriom\Plugin\AuthFix\Support\FeatureSettings;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 
@@ -26,6 +27,10 @@ class UniqueUsername implements ValidationRule
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
+        if (! FeatureSettings::caseInsensitiveUsernamesEnabled()) {
+            return;
+        }
+
         if (! is_string($value) || trim($value) === '') {
             return;
         }

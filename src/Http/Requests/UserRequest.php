@@ -5,6 +5,7 @@ namespace Azuriom\Plugin\AuthFix\Http\Requests;
 use Azuriom\Http\Requests\UserRequest as BaseUserRequest;
 use Azuriom\Models\User;
 use Azuriom\Plugin\AuthFix\Rules\UniqueUsername;
+use Azuriom\Plugin\AuthFix\Support\FeatureSettings;
 
 class UserRequest extends BaseUserRequest
 {
@@ -14,6 +15,10 @@ class UserRequest extends BaseUserRequest
     public function rules(): array
     {
         $rules = parent::rules();
+
+        if (! FeatureSettings::caseInsensitiveUsernamesEnabled()) {
+            return $rules;
+        }
 
         $user = $this->route('user');
 
@@ -27,7 +32,13 @@ class UserRequest extends BaseUserRequest
      */
     public function messages(): array
     {
-        return array_merge(parent::messages(), [
+        $messages = parent::messages();
+
+        if (! FeatureSettings::caseInsensitiveUsernamesEnabled()) {
+            return $messages;
+        }
+
+        return array_merge($messages, [
             'name.unique' => UniqueUsername::messageFor($this->input('name')),
         ]);
     }

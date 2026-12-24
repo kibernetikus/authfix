@@ -4,6 +4,7 @@ namespace Azuriom\Plugin\AuthFix\Http\Controllers;
 
 use Azuriom\Http\Controllers\ProfileController as BaseProfileController;
 use Azuriom\Plugin\AuthFix\Rules\UniqueUsername;
+use Azuriom\Plugin\AuthFix\Support\FeatureSettings;
 use Azuriom\Rules\Username;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -16,6 +17,10 @@ class ProfileController extends BaseProfileController
      */
     public function updateName(Request $request): RedirectResponse
     {
+        if (! FeatureSettings::caseInsensitiveUsernamesEnabled()) {
+            return parent::updateName($request);
+        }
+
         abort_if(oauth_login() || ! setting('user.change_name'), 403);
 
         $validated = $this->validate($request, [

@@ -3,6 +3,7 @@
 namespace Azuriom\Plugin\AuthFix\Games;
 
 use Azuriom\Games\Minecraft\MinecraftOfflineGame;
+use Azuriom\Plugin\AuthFix\Support\OfflineUuid;
 
 /**
  * Offline Minecraft game bridge returning canonical dashed UUIDs.
@@ -17,17 +18,6 @@ class FixedMinecraftOfflineGame extends MinecraftOfflineGame
     {
         $uuid = parent::getUserUniqueId($name);
 
-        if ($uuid === null || preg_match('/^[0-9a-f]{32}$/i', $uuid) !== 1) {
-            return $uuid;
-        }
-
-        return sprintf(
-            '%s-%s-%s-%s-%s',
-            substr($uuid, 0, 8),
-            substr($uuid, 8, 4),
-            substr($uuid, 12, 4),
-            substr($uuid, 16, 4),
-            substr($uuid, 20, 12)
-        );
+        return OfflineUuid::toDashed($uuid) ?? $uuid;
     }
 }

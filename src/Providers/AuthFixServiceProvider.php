@@ -5,6 +5,7 @@ namespace Azuriom\Plugin\AuthFix\Providers;
 use Azuriom\Extensions\Plugin\BasePluginServiceProvider;
 use Azuriom\Models\Permission;
 use Azuriom\Plugin\AuthFix\Games\FixedMinecraftOfflineGame;
+use Azuriom\Plugin\AuthFix\Support\FeatureSettings;
 use Azuriom\Plugin\AuthFix\Support\PasswordPolicy;
 use Illuminate\Validation\Rules\Password;
 
@@ -62,7 +63,7 @@ class AuthFixServiceProvider extends BasePluginServiceProvider
             $minLength = PasswordPolicy::minLength();
             Password::defaults(static fn () => Password::min($minLength));
 
-            if (config('azuriom.game') === 'mc-offline') {
+            if (config('azuriom.game') === 'mc-offline' && FeatureSettings::dashedOfflineUuidEnabled()) {
                 $this->app->singleton('game', FixedMinecraftOfflineGame::class);
             }
         });
